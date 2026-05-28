@@ -72,9 +72,9 @@ export default function Header({ onOpenBooking }: HeaderProps) {
 
           {/* Call to Actions */}
           <div className="hidden lg:flex items-center gap-4">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-success bg-success/10 px-3 py-1.5 rounded-full">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-success bg-success/10 px-3 py-1.5 rounded-full">
               <ShieldCheck className="w-4 h-4" />
-              <span>100% Aadhaar Verified</span>
+              <span>✓ Background Checked</span>
             </div>
             <button
               onClick={onOpenBooking}
@@ -143,9 +143,9 @@ export default function Header({ onOpenBooking }: HeaderProps) {
               </div>
 
               <div className="space-y-4">
-                <div className="flex items-center gap-2 text-xs font-semibold text-success bg-success/10 p-3 rounded-2xl justify-center">
+                <div className="flex items-center gap-2 text-xs font-bold text-success bg-success/10 p-3 rounded-2xl justify-center">
                   <ShieldCheck className="w-5 h-5 shrink-0" />
-                  <span>Aadhaar & Police Verified Partners</span>
+                  <span>✓ Verified Cooks</span>
                 </div>
                 <button
                   onClick={() => {

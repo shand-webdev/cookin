@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { ShieldCheck, Check, Sparkles } from "lucide-react";
+import { ShieldCheck, Sparkles, ChefHat, Clock } from "lucide-react";
 import { motion } from "framer-motion";
 
 interface HeroProps {
@@ -10,12 +10,11 @@ interface HeroProps {
 }
 
 export default function Hero({ onOpenBooking }: HeroProps) {
-  const trustIndicators = [
-    "Aadhaar Verified",
-    "Police Verified",
-    "Hygiene Trained",
-    "Hairnet & Gloves",
-    "Available Across Bengaluru",
+  const benefitChips = [
+    { text: "Prepared In Your Kitchen", icon: ChefHat },
+    { text: "Customized To Your Taste", icon: Sparkles },
+    { text: "Verified Cooks", icon: ShieldCheck },
+    { text: "Available In 20 Minutes", icon: Clock },
   ];
 
   return (
@@ -51,9 +50,12 @@ export default function Hero({ onOpenBooking }: HeroProps) {
                 </span>
               </h1>
               
-              <div className="space-y-3.5">
+              <div className="space-y-4">
                 <p className="text-lg sm:text-xl font-bold text-dark/80 leading-relaxed font-heading">
-                  Verified cooks arrive at your home and prepare fresh meals in your kitchen.
+                  Come home to fresh food every day.
+                </p>
+                <p className="text-sm sm:text-base font-semibold text-dark/60 leading-relaxed">
+                  Verified cooks arrive at your home and prepare meals in your own kitchen, exactly the way you like them.
                 </p>
                 <p className="text-base sm:text-lg font-extrabold text-secondary flex items-center gap-2 font-heading">
                   <span className="relative flex h-3 w-3">
@@ -67,80 +69,55 @@ export default function Hero({ onOpenBooking }: HeroProps) {
 
             <div className="w-full h-px bg-accent/15" />
 
-            {/* Outcome Supporting Bullet points */}
+            {/* Horizontal Airbnb-style benefit chips */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="space-y-4"
+              className="space-y-3"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-semibold text-dark/70">
-                <div className="flex items-center gap-2">
-                  <span className="text-red-500 font-extrabold text-base">✗</span>
-                  <span>No cooking</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-red-500 font-extrabold text-base">✗</span>
-                  <span>No takeaway food</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-red-500 font-extrabold text-base">✗</span>
-                  <span>No unhealthy deliveries</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-success font-extrabold text-base">✓</span>
-                  <span className="text-dark font-bold">Customized to your taste</span>
-                </div>
+              <div className="flex flex-wrap gap-2.5">
+                {benefitChips.map((chip, idx) => {
+                  const Icon = chip.icon;
+                  return (
+                    <div
+                      key={idx}
+                      className="inline-flex items-center gap-2 bg-accent/20 px-3.5 py-2 rounded-xl text-xs font-bold text-dark shadow-sm border border-accent/10"
+                    >
+                      <Icon className="w-4 h-4 text-secondary shrink-0" />
+                      <span>{chip.text}</span>
+                    </div>
+                  );
+                })}
               </div>
-              <p className="text-sm font-bold text-dark/65 leading-relaxed bg-white border border-accent/10 px-4 py-3 rounded-2xl shadow-sm italic">
-                "Just fresh, home-cooked meals made exactly the way you like."
-              </p>
             </motion.div>
 
-            {/* CTAs */}
+            {/* CTAs & Trust Signal */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2"
-            >
-              <button
-                onClick={onOpenBooking}
-                className="bg-primary hover:bg-primary/95 active:scale-[0.98] text-dark font-bold px-8 py-4 rounded-2xl text-base shadow-xl shadow-primary/20 hover:shadow-2xl transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>Book A Cook</span>
-              </button>
-              <a
-                href="#become-partner"
-                className="border-2 border-dark/15 hover:border-dark/30 hover:bg-dark/5 text-dark font-bold px-8 py-4 rounded-2xl text-base text-center transition-all duration-300"
-              >
-                Become A Cook
-              </a>
-            </motion.div>
-
-            <div className="w-full h-px bg-accent/15" />
-
-            {/* Trust Indicators below CTA */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
               className="space-y-3"
             >
-              <p className="text-xs uppercase tracking-wider font-extrabold text-secondary">
-                Safety & Trust Indicators
-              </p>
-              <div className="flex flex-wrap gap-2 text-xs font-extrabold text-dark/75">
-                {trustIndicators.map((indicator, index) => (
-                  <div
-                    key={index}
-                    className="flex items-center gap-1.5 bg-white border border-accent/20 px-3 py-1.5 rounded-full shadow-sm"
-                  >
-                    <Check className="w-3.5 h-3.5 text-success stroke-[3]" />
-                    <span>{indicator}</span>
-                  </div>
-                ))}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                <button
+                  onClick={onOpenBooking}
+                  className="bg-primary hover:bg-primary/95 active:scale-[0.98] text-dark font-bold px-8 py-4 rounded-2xl text-base shadow-xl shadow-primary/20 hover:shadow-2xl transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>Book A Cook</span>
+                </button>
+                <a
+                  href="#become-partner"
+                  className="border-2 border-dark/15 hover:border-dark/30 hover:bg-dark/5 text-dark font-bold px-8 py-4 rounded-2xl text-base text-center transition-all duration-300"
+                >
+                  Become A Cook
+                </a>
               </div>
+              
+              {/* Understated elegant trust line */}
+              <p className="text-xs font-bold text-dark/45 tracking-wide pt-1">
+                ✓ Serving Koramangala • HSR • Whitefield • Indiranagar
+              </p>
             </motion.div>
           </div>
 
@@ -163,19 +140,6 @@ export default function Hero({ onOpenBooking }: HeroProps) {
                 className="object-cover hover:scale-[1.01] transition-transform duration-700"
                 sizes="(max-width: 768px) 100vw, 55vw"
               />
-              
-              {/* Micro-Overlay explaining vetting guarantees directly */}
-              <div className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-md p-4 rounded-2xl border border-accent/25 shadow-xl flex items-center gap-3 max-w-xs">
-                <div className="p-2 bg-success/15 text-success rounded-xl shrink-0">
-                  <ShieldCheck className="w-6 h-6 stroke-[2]" />
-                </div>
-                <div>
-                  <p className="text-xs font-extrabold text-dark leading-none">Security Verified</p>
-                  <p className="text-[9px] text-dark/65 mt-1 leading-normal">
-                    Fully Aadhaar & police vetted. Strictly adheres to sterile hairnets, face masks, and glove guidelines inside your residence.
-                  </p>
-                </div>
-              </div>
             </div>
           </motion.div>
           
